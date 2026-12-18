@@ -4,7 +4,7 @@
 
 **[Why?](#why)** · **[Install](#install)** · **[Upgrading](#upgrading)** · **[How It Works](#how-it-works)** · **[Commands](#commands)** · **[Auth](#auth)** · **[Statusline](#statusline)** · **[Caveats](#known-caveats)** · **[Development](#development)**
 
-- **Last verified against:** [Claude Code `2.1.331`](https://github.com/anthropics/claude-code/releases/tag/v2.1.331)
+- **Last verified against:** [Claude Code `2.1.350`](https://github.com/anthropics/claude-code/releases/tag/v2.1.350)
 - **Recommended minimum:** [Claude Code `2.1.247`](https://github.com/anthropics/claude-code/releases/tag/v2.1.247) - earlier builds had sandbox bugs that could refuse or delete symlinked config
 - **Noticed Claude Code behaving differently recently?** Check its [release notes](https://github.com/anthropics/claude-code/releases) first - upstream changes defaults fairly often
 
@@ -265,7 +265,7 @@ This is configured automatically via the template's `settings.json`, and needs `
 
 ## Known Caveats
 
-- **Nonessential traffic is off by default:** the default template's `env` block sets `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` and `DISABLE_TELEMETRY=1`. Either one alone also turns off Claude Code's feature-flag fetching, which gates a number of features. That set grows and changes release to release, so it isn't enumerated here - Anthropic maintains it under [features that need feature-flag fetching](https://code.claude.com/docs/en/env-vars#features-that-need-feature-flag-fetching). If you want any of it, drop both entries from your template's `env`.
+- **Nonessential traffic is off by default:** the default template's `env` block sets `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` and `DISABLE_TELEMETRY=1`. Either one alone also turns off Claude Code's feature-flag fetching, which gates a number of features. That set grows and changes release to release, so it isn't enumerated here - Anthropic maintains it under [features that need feature-flag fetching](https://code.claude.com/docs/en/env-vars#features-that-need-feature-flag-fetching). If you want any of it, drop both entries from your template's `env`. The template also sets `CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1`, since with nonessential traffic off each terminal title costs a model request.
 - **Sandbox write grants need the real template path:** the Bash sandbox silently ignores `sandbox.filesystem.allowWrite` entries that go through a symlink, so grant `~/.claudep/templates/<name>/rules`, not `<profile>/rules`.
 - **Remote Control logs ignore `CLAUDE_CONFIG_DIR`:** `claude remote-control --verbose` writes to `~/.claude/child-logs/`, shared across all profiles.
 - **JetBrains plugin / `/ide` command:** There's a [known Claude Code issue](https://github.com/anthropics/claude-code/issues/4739) where the `/ide` command and JetBrains plugin use hardcoded paths for lock files, which breaks when `CLAUDE_CONFIG_DIR` is set. This is a Claude Code bug, not a claudep bug. **Workaround:** use Claude Code from the IDE's built-in terminal (`claudep start <profile>`) rather than through the plugin. Works fine - you just don't get the plugin's UI integration.
