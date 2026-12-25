@@ -37,7 +37,7 @@ jobs:
           caller-inputs: ${{ toJSON(inputs) }}
 
       - name: renovate
-        uses: hwrok/action-renovate@85fe533b5a1c3d9d2d13f835d2b4dcccb310545c # v1.4.8
+        uses: hwrok/action-renovate@ac57b6b6b7206e1962dd253f26d493f3befb2a80 # v1.4.9
         with:
           app-client-id: ${{ vars.HWROK_RENOVATE_BOT_CLIENT_ID }}
           app-private-key: ${{ secrets.HWROK_RENOVATE_BOT_PRIVATE_KEY }}
